@@ -7,7 +7,7 @@ import { mockdata } from "./constants/products.js";
 import { Spinner } from "react-bootstrap";
 
 function App() {
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [theproducts, setTheproducts] = useState(null);
   const [error, setError] = useState(null);
@@ -33,14 +33,11 @@ function App() {
       setError(null);
     }
 
-    console.log("Productos originales:", products);
-    console.log("Texto buscado:", query);
     if (query.trim() !== "") {
       products = products.filter((product) => {
         return product.title.toLowerCase().includes(query.toLowerCase());
       });
     }
-    console.log("Productos filtrados:", products);
     setTheproducts(products);
     setError(null);
     setLoading(false);
