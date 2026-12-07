@@ -1,10 +1,15 @@
 import { useState } from "react";
 import Lista from "./Lista.jsx";
+import Location from "./Location.jsx";
+import { useSearchParams } from "react-router";
 
 export default function SearchPage(props) {
-  const [query, setQuery] = useState("");
-  const [busqueda, setBusqueda] = useState("");
-  const [categoria, setCategoria] = useState("All");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [query, setQuery] = useState(searchParams.get("q") || "");
+
+  const busqueda = searchParams.get("q") || "";
+  const categoria = searchParams.get("category") || "All";
 
   const categorias = [
     ...new Set(props.theproducts?.map((product) => product.category) || []),
@@ -27,8 +32,34 @@ export default function SearchPage(props) {
     return products;
   };
 
+  const cambiarCategoria = (nuevaCategoria) => {
+    const params = new URLSearchParams(searchParams);
+
+    if (nuevaCategoria === "All") {
+      params.delete("category");
+    } else {
+      params.set("category", nuevaCategoria);
+    }
+
+    setSearchParams(params);
+  };
+
+  const buscar = () => {
+    const params = new URLSearchParams(searchParams);
+
+    if (query.trim() === "") {
+      params.delete("q");
+    } else {
+      params.set("q", query.trim());
+    }
+
+    setSearchParams(params);
+  };
+
   return (
     <div>
+      <Location />
+
       <h2 id="catálogo">catálogo</h2>
 
       <input
@@ -39,14 +70,14 @@ export default function SearchPage(props) {
         placeholder="Texto a buscar"
       />
 
-      <button id="buscador" onClick={() => setBusqueda(query)}>
+      <button id="buscador" onClick={buscar}>
         Buscar
       </button>
 
       <select
         id="miselector"
         value={categoria}
-        onChange={(e) => setCategoria(e.target.value)}
+        onChange={(e) => cambiarCategoria(e.target.value)}
       >
         <option value="All">All</option>
         {categorias.map((cat) => (
