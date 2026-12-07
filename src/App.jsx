@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Header from "./Header.jsx";
 import SearchPage from "./SearchPage.jsx";
@@ -8,13 +8,12 @@ import { Spinner } from "react-bootstrap";
 
 function App() {
   const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState("");
   const [theproducts, setTheproducts] = useState(null);
   const [error, setError] = useState(null);
 
   const callServer = async () => {
     setLoading(true);
-    let products;
+    let products = [];
 
     if (CONFIG.use_server) {
       try {
@@ -33,15 +32,16 @@ function App() {
       setError(null);
     }
 
-    if (query.trim() !== "") {
-      products = products.filter((product) => {
-        return product.title.toLowerCase().includes(query.toLowerCase());
-      });
-    }
     setTheproducts(products);
     setError(null);
-    setLoading(false);
+    setTimeout(() => {
+      setLoading(false);
+    }, CONFIG.loading_timeout_ms);
   };
+
+  useEffect(() => {
+    callServer();
+  }, []);
 
   return (
     <div className="App">
@@ -55,12 +55,7 @@ function App() {
           role="status"
         />
       )}
-      <SearchPage
-        contenido={query}
-        setContenido={setQuery}
-        callServer={callServer}
-        theproducts={theproducts}
-      />
+      <SearchPage theproducts={theproducts} />
       {error && <h1>Ha habido un error: {error.description}</h1>}
     </div>
   );
