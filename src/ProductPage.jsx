@@ -55,10 +55,10 @@ export default function ProductPage(props) {
         <div>
           {" "}
           Media de valoraciones:
-          <span id="mediaresultado">{media().toFixed(2)}</span>
+          <span id="mediaresult">{media().toFixed(2)}</span>
         </div>
 
-        <h5>Ultimos 3 comentarios:</h5>
+        <h5>Últimos 3 comentarios:</h5>
         {comentarios.map((review, index) => (
           <div className="comment" key={index}>
             <p>{review.reviewerName}</p>
