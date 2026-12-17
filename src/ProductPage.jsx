@@ -108,15 +108,6 @@ export default function ProductPage(props) {
           <span id="mediaresult">{media().toFixed(2)}</span>
         </div>
 
-        <h5>Últimos 3 comentarios:</h5>
-        {comentarios.map((review, index) => (
-          <div className="comment" key={index}>
-            <p>{review.reviewerName}</p>
-            <p>{review.comment}</p>
-            <p>Rating: {review.rating}</p>
-          </div>
-        ))}
-
         <button
           id="summarybtn"
           onClick={generarResumen}
@@ -126,6 +117,14 @@ export default function ProductPage(props) {
         </button>
 
         {summary && <div className="summary">{summary}</div>}
+        <h5>Últimos 3 comentarios:</h5>
+        {comentarios.map((review, index) => (
+          <div className="comment" key={index}>
+            <p>{review.reviewerName}</p>
+            <p>{review.comment}</p>
+            <p>Rating: {review.rating}</p>
+          </div>
+        ))}
       </div>
     </div>
   );
