@@ -2,6 +2,8 @@ import { useState } from "react";
 import Lista from "./Lista.jsx";
 import Location from "./Location.jsx";
 import { useSearchParams } from "react-router";
+import Header from "./Header.jsx";
+import Formulario from "./Formulario.jsx";
 
 export default function SearchPage(props) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -58,34 +60,20 @@ export default function SearchPage(props) {
 
   return (
     <div>
+      <Header />
+
       <Location />
 
       <h2 id="catálogo">catálogo</h2>
 
-      <input
-        type="text"
-        id="filtro"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Texto a buscar"
+      <Formulario
+        query={query}
+        setQuery={setQuery}
+        buscar={buscar}
+        categoria={categoria}
+        cambiarCategoria={cambiarCategoria}
+        categorias={categorias}
       />
-
-      <button id="buscador" onClick={buscar}>
-        Buscar
-      </button>
-
-      <select
-        id="miselector"
-        value={categoria}
-        onChange={(e) => cambiarCategoria(e.target.value)}
-      >
-        <option value="All">All</option>
-        {categorias.map((cat) => (
-          <option key={cat} value={cat}>
-            {cat}
-          </option>
-        ))}
-      </select>
 
       {props.theproducts && <Lista theproducts={filtro()} />}
     </div>
